@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeSaathi - Risk Calculator</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 20px;
+  max-width: 500px;
+  margin: auto;
+}
+h1 { color: #48d597; }
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+}
+label { display: block; margin-top: 15px; }
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 7px;
+  border-radius: 8px;
+  border: 0;
+  font-size: 17px;
+}
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  background: #48d597;
+  border: 0;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+}
+#result {
+  margin-top: 20px;
+  line-height: 1.8;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+<h1>TradeSaathi 📈</h1>
+<p>Smart Trading Risk Calculator</p>
+
+<div class="card">
+<label>Trading Capital (₹)</label>
+<input id="capital" type="number" value="100000">
+
+<label>Risk per Trade (%)</label>
+<input id="risk" type="number" value="1" step="0.1">
+
+<label>Entry Price (₹)</label>
+<input id="entry" type="number" value="250">
+
+<label>Stop Loss Price (₹)</label>
+<input id="stop" type="number" value="245">
+
+<button onclick="calculate()">Calculate Risk</button>
+
+<div id="result">Enter your trade details.</div>
+</div>
+
+<script>
+function calculate() {
+  const capital = Number(document.getElementById("capital").value);
+  const risk = Number(document.getElementById("risk").value);
+  const entry = Number(document.getElementById("entry").value);
+  const stop = Number(document.getElementById("stop").value);
+
+  const result = document.getElementById("result");
+
+  if (!capital || !risk || !entry || !stop ||
+      capital < 0 || risk <= 0 || entry <= 0 ||
+      stop <= 0 || stop >= entry) {
+    result.innerHTML = "Please enter valid values. Stop loss must be below entry for a long trade.";
+    return;
+  }
+
+  const riskAmount = capital * risk / 100;
+  const lossPerShare = entry - stop;
+  const quantity = Math.floor(riskAmount / lossPerShare);
+
+  result.innerHTML =
+    "Maximum Risk: ₹" + riskAmount.toFixed(2) +
+    "<br>Loss per Share: ₹" + lossPerShare.toFixed(2) +
+    "<br>Suggested Quantity: " + quantity +
+    "<br>Position Value: ₹" + (quantity * entry).toFixed(2);
+}
+</script>
+</body>
+</html>
